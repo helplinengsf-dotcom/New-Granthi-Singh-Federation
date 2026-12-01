@@ -3,28 +3,28 @@
 > Official public website of New Granthi Singh Federation International, a Section 8 non-profit organization in Punjab, India.
 
 ## Official website
-https://helplinengsf-dotcom.github.io/New-Granthi-Singh-Federation/
+https://newgranthisinghfederation.in/
 
 ## About and public information
-- About: https://helplinengsf-dotcom.github.io/New-Granthi-Singh-Federation/about.html
-- Activities: https://helplinengsf-dotcom.github.io/New-Granthi-Singh-Federation/activities.html
-- Team: https://helplinengsf-dotcom.github.io/New-Granthi-Singh-Federation/team.html
-- Contact: https://helplinengsf-dotcom.github.io/New-Granthi-Singh-Federation/contact.html
-- News: https://helplinengsf-dotcom.github.io/New-Granthi-Singh-Federation/news.html
-- Events: https://helplinengsf-dotcom.github.io/New-Granthi-Singh-Federation/events.html
+- About: https://newgranthisinghfederation.in/about.html
+- Activities: https://newgranthisinghfederation.in/activities.html
+- Team: https://newgranthisinghfederation.in/team.html
+- Contact: https://newgranthisinghfederation.in/contact.html
+- News: https://newgranthisinghfederation.in/news.html
+- Events: https://newgranthisinghfederation.in/events.html
 
 ## Public services
-- Membership: https://helplinengsf-dotcom.github.io/New-Granthi-Singh-Federation/membership.html
-- Online Gurbani Santhiya: https://helplinengsf-dotcom.github.io/New-Granthi-Singh-Federation/online-santhiya.html
-- Path Santhiya: https://helplinengsf-dotcom.github.io/New-Granthi-Singh-Federation/path-santhiya.html
-- Donations and Seva: https://helplinengsf-dotcom.github.io/New-Granthi-Singh-Federation/donations.html
+- Membership: https://newgranthisinghfederation.in/membership.html
+- Online Gurbani Santhiya: https://newgranthisinghfederation.in/online-santhiya.html
+- Path Santhiya: https://newgranthisinghfederation.in/path-santhiya.html
+- Donations and Seva: https://newgranthisinghfederation.in/donations.html
 
 ## Sikh learning resources
-- Japji Sahib: https://helplinengsf-dotcom.github.io/New-Granthi-Singh-Federation/japji-sahib.html
-- Jaap Sahib: https://helplinengsf-dotcom.github.io/New-Granthi-Singh-Federation/jaap-sahib.html
-- Anand Sahib: https://helplinengsf-dotcom.github.io/New-Granthi-Singh-Federation/anand-sahib.html
-- Rehraas Sahib: https://helplinengsf-dotcom.github.io/New-Granthi-Singh-Federation/rehraas-sahib.html
-- Kirtan Sohila: https://helplinengsf-dotcom.github.io/New-Granthi-Singh-Federation/kirtan-sohila.html
+- Japji Sahib: https://newgranthisinghfederation.in/japji-sahib.html
+- Jaap Sahib: https://newgranthisinghfederation.in/jaap-sahib.html
+- Anand Sahib: https://newgranthisinghfederation.in/anand-sahib.html
+- Rehraas Sahib: https://newgranthisinghfederation.in/rehraas-sahib.html
+- Kirtan Sohila: https://newgranthisinghfederation.in/kirtan-sohila.html
 
 ## Contact
 - Email: helpline.ngsf@gmail.com
