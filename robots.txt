@@ -7,4 +7,4 @@ Disallow: /manager-login.html
 Disallow: /member-login.html
 Disallow: /reset-password.html
 Disallow: /edit-member.html
-Sitemap: https://helplinengsf-dotcom.github.io/New-Granthi-Singh-Federation/sitemap.xml
+Sitemap: https://newgranthisinghfederation.in/sitemap.xml
