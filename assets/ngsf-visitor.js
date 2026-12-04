@@ -3,6 +3,15 @@
   'use strict';
   var API = 'https://ngsf-public-visitors.helpline-ngsf.workers.dev';
   var KEY = 'ngsf_public_visitor_id_v1';
+  var REFRESH_KEY = 'ngsf_public_view_refresh_count_v1';
+  function shouldCountView() {
+    try {
+      var count = Number(localStorage.getItem(REFRESH_KEY) || 0) + 1;
+      if (count >= 6) { localStorage.setItem(REFRESH_KEY, '0'); return true; }
+      localStorage.setItem(REFRESH_KEY, String(count));
+      return false;
+    } catch (e) { return true; }
+  }
   function visitorId() {
     try {
       var id = localStorage.getItem(KEY);
@@ -30,7 +39,7 @@
       await fetch(API + '/api/visit', {
         method: 'POST', mode: 'cors', cache: 'no-store',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ visitor_id: id, path: location.pathname })
+        body: JSON.stringify({ visitor_id: id, path: location.pathname, count_view: shouldCountView() })
       });
     } catch (e) {}
   }
