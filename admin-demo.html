@@ -327,7 +327,8 @@ const SUPABASE_PUBLISHABLE_KEY =
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
+  SUPABASE_PUBLISHABLE_KEY,
+  { auth: { storageKey: "sb-oqelvpojoaylmwdbmwcn-auth-token", persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }
 );
 
 const $ = id => document.getElementById(id);
@@ -390,12 +391,10 @@ async function verifyAdmin(user) {
     .maybeSingle();
 
   if (error) {
-    setLoggedIn(null, false);
     showMessage(
-      "Admin verification failed: " + error.message,
+      "Admin permission check failed: " + error.message + "। Session ਸੁਰੱਖਿਅਤ ਹੈ; ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
       true
     );
-    await db.auth.signOut();
     return false;
   }
 
