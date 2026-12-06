@@ -42,13 +42,14 @@ button.secondary{background:var(--blue);color:white}button.danger{background:#8d
 "use strict";
 const SUPABASE_URL="https://oqelvpojoaylmwdbmwcn.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_rgbSAlgeSBnVaBtYWlQOdA_ltIW3Hka";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY, { auth: { storageKey: "sb-oqelvpojoaylmwdbmwcn-auth-token", persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
 const $=id=>document.getElementById(id);let user=null,complaintRows=[],coordRows=[];
 function message(text,bad=false){$("message").replaceChildren();const d=document.createElement("div");d.className=bad?"error":"status";d.textContent=text;$("message").append(d)}
 function txt(v){return v===null||v===undefined||v===""?"—":String(v)}
 async function checkAdmin(u){
  const {data,error}=await db.from("ngsf_admins").select("user_id").eq("user_id",u.id).maybeSingle();
- if(error||!data){await db.auth.signOut();message("Admin verification failed: "+(error?error.message:"ਇਹ account authorized Admin ਨਹੀਂ ਹੈ।"),true);return false}
+ if(error){message("Admin permission check failed: "+error.message+"। Session ਸੁਰੱਖਿਅਤ ਹੈ; ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",true);return false}
+ if(!data){await db.auth.signOut();message("Admin verification failed: ਇਹ account authorized Admin ਨਹੀਂ ਹੈ।",true);return false}
  user=u;$("loginCard").querySelector("form").classList.add("hidden");$("logoutBtn").classList.remove("hidden");$("tools").classList.remove("hidden");message("Authorized Admin: "+u.email);
  await Promise.all([loadComplaints(),loadCoordinators()]);return true
 }
