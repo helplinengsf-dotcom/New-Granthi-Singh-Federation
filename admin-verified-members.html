@@ -79,7 +79,21 @@ async function load(){
    ...current.map(m=>({...m,member_code:m.id,source:"registration",mobile:"—",status:m.status||"Approved"}))
   ];
   if(members.length){
-   page=1;render();
+   page=1;
+   try{
+    render();
+   }catch(renderError){
+    const body=$("rows");body.replaceChildren();
+    members.slice(0,perPage).forEach((m,index)=>{
+     const tr=document.createElement("tr");
+     [m.member_code||String(index+1),m.full_name||"—",m.mobile||"—",[m.district,m.state].filter(Boolean).join(", ")||"—",m.designation||"Member"].forEach(value=>{
+      const td=document.createElement("td");td.textContent=String(value);tr.append(td);
+     });
+     const td=document.createElement("td");td.textContent="—";tr.append(td);body.append(tr);
+    });
+    count.textContent="Verified Members: "+members.length;
+    note("msg","ਡਾਟਾ ਮਿਲ ਗਿਆ ਹੈ। ਸੂਚੀ ਸਧਾਰਨ ਰੂਪ ਵਿੱਚ ਦਿਖਾਈ ਜਾ ਰਹੀ ਹੈ।",true);
+   }
    const errors=results.filter(x=>x.status==="rejected").map(x=>x.reason?.message||"Request failed");
    if(errors.length) note("msg","ਕੁਝ ਰਿਕਾਰਡ ਲੋਡ ਨਹੀਂ ਹੋਏ: "+errors.join(" | "),true);
    return;
