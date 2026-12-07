@@ -859,7 +859,7 @@ document.getElementById("centralModuleBack").addEventListener("click",back);
 document.addEventListener("click",e=>{
  const a=e.target.closest("a[href]");if(!a)return;
  const href=a.getAttribute("href")||"";
- if(!adminPage.test(href.split(/[?#]/)[0]))return;
+ if(!isModulePage(href))return;
  e.preventDefault();openModule(href,a.innerText.trim()||null);
 },true);
 frame.addEventListener("load",()=>{
@@ -868,7 +868,7 @@ frame.addEventListener("load",()=>{
   doc.addEventListener("click",e=>{
    const a=e.target.closest("a[href]");if(!a)return;
    const href=a.getAttribute("href")||"";
-   if(adminPage.test(href.split(/[?#]/)[0])){
+   if(href.split(/[?#]/)[0].toLowerCase()==="admin-demo.html"){e.preventDefault();e.stopPropagation();back();return;}\n   if(isModulePage(href)){
     e.preventDefault();e.stopPropagation();openModule(new URL(href,frame.contentWindow.location.href).href,a.innerText.trim()||null);
    }else if(href==="admin-demo.html"||href.startsWith("admin-demo.html#")){
     e.preventDefault();e.stopPropagation();back();
