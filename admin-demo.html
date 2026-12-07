@@ -840,6 +840,12 @@ db.auth.onAuthStateChange((event) => {
 });
 
 initialize();
+// Same-origin module frames may request the current authenticated Admin session.
+window.NGSF_GET_ADMIN_SESSION = async () => {
+  const { data, error } = await db.auth.getSession();
+  if (error) throw error;
+  return data.session;
+};
 </script>
 <section id="centralModulePanel" aria-label="Admin Module Workspace"><div class="central-module-toolbar"><strong id="centralModuleTitle">Admin Module</strong><button type="button" id="centralModuleBack">← Back to Admin Dashboard</button></div><iframe id="centralModuleFrame" title="NGSF Admin Module" loading="eager" referrerpolicy="same-origin"></iframe></section><script>
 (()=>{"use strict";
