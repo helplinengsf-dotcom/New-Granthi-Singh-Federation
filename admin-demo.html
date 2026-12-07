@@ -189,7 +189,16 @@ input:focus,select:focus{outline:2px solid #1261b0;border-color:#1261b0}
 @media(max-width:760px){header{padding:15px 4%}.admin-topline{border-radius:0}.metric-grid{gap:10px}.module-link{min-height:118px}}
 
 </style>
-</head>
+<style>
+#centralModulePanel{display:none;background:#fff;border:1px solid #d6aa25;border-radius:16px;padding:12px;margin:14px 0;box-shadow:0 10px 28px #07142612}
+#centralModulePanel.active{display:block}
+#centralModuleFrame{display:block;width:100%;height:calc(100vh - 190px);min-height:620px;border:1px solid #d6aa25;border-radius:10px;background:#fff}
+.central-module-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.central-module-toolbar button{background:#0b2d59;color:#ffe39a;border:1px solid #d6aa25;border-radius:8px;padding:10px 15px;font-weight:700}
+.central-module-toolbar strong{color:#0b2d59}
+.module-link{cursor:pointer}
+@media(max-width:600px){#centralModulePanel{padding:7px;margin:8px -4px}#centralModuleFrame{height:calc(100vh - 155px);min-height:560px}}
+</style></head>
 
 <body>
 <header>
@@ -832,5 +841,43 @@ db.auth.onAuthStateChange((event) => {
 
 initialize();
 </script>
-</body>
+<section id="centralModulePanel" aria-label="Admin Module Workspace"><div class="central-module-toolbar"><strong id="centralModuleTitle">Admin Module</strong><button type="button" id="centralModuleBack">← Back to Admin Dashboard</button></div><iframe id="centralModuleFrame" title="NGSF Admin Module" loading="eager" referrerpolicy="same-origin"></iframe></section><script>
+(()=>{"use strict";
+const panel=document.getElementById("centralModulePanel"),frame=document.getElementById("centralModuleFrame"),title=document.getElementById("centralModuleTitle"),hub=document.getElementById("moduleHub"),dashboard=document.getElementById("dashboard");
+if(!panel||!frame||!hub)return;
+const adminPage=/^(admin-[a-z0-9-]+\.html|marketing-studio\.html)$/i;
+function openModule(url,label){
+ const clean=new URL(url,location.href);
+ if(clean.origin!==location.origin)return;
+ title.textContent=label||clean.pathname.split("/").pop().replace(/\.html$/i,"").replace(/[-_]/g," ");
+ hub.classList.add("hidden");if(dashboard)dashboard.classList.add("hidden");
+ panel.classList.add("active");frame.src=clean.href;
+ panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function back(){panel.classList.remove("active");frame.src="about:blank";hub.classList.remove("hidden");if(dashboard)dashboard.classList.add("hidden");hub.scrollIntoView({behavior:"smooth",block:"start"});}
+document.getElementById("centralModuleBack").addEventListener("click",back);
+document.addEventListener("click",e=>{
+ const a=e.target.closest("a[href]");if(!a)return;
+ const href=a.getAttribute("href")||"";
+ if(!adminPage.test(href.split(/[?#]/)[0]))return;
+ e.preventDefault();openModule(href,a.innerText.trim()||null);
+},true);
+frame.addEventListener("load",()=>{
+ try{
+  const doc=frame.contentDocument;if(!doc)return;
+  doc.addEventListener("click",e=>{
+   const a=e.target.closest("a[href]");if(!a)return;
+   const href=a.getAttribute("href")||"";
+   if(adminPage.test(href.split(/[?#]/)[0])){
+    e.preventDefault();e.stopPropagation();openModule(new URL(href,frame.contentWindow.location.href).href,a.innerText.trim()||null);
+   }else if(href==="admin-demo.html"||href.startsWith("admin-demo.html#")){
+    e.preventDefault();e.stopPropagation();back();
+   }
+  },true);
+  const loginIds=["loginCard","login","loginArea"];
+  loginIds.forEach(id=>{const el=doc.getElementById(id);if(el)el.dataset.centralLogin="1";});
+ }catch(err){console.warn("Admin module frame navigation setup:",err);}
+});
+})();
+</script></body>
 </html>
