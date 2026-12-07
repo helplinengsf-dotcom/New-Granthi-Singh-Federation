@@ -28,7 +28,7 @@ The CSR Policy PDF has been prepared as Version 1.1 dated 26 November 2026. Reco
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 "use strict";
 const URL="https://oqelvpojoaylmwdbmwcn.supabase.co",KEY="sb_publishable_rgbSAlgeSBnVaBtYWlQOdA_ltIW3Hka";
-const db=window.supabase.createClient(URL,KEY, { auth: { storageKey: "sb-oqelvpojoaylmwdbmwcn-auth-token", persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }),$=id=>document.getElementById(id);let user=null,areas=[],projects=[];
+const db=window.supabase.createClient(URL,KEY, { auth: { storage: window.localStorage, storageKey: "sb-oqelvpojoaylmwdbmwcn-auth-token", persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }),$=id=>document.getElementById(id);let user=null,areas=[],projects=[];
 const esc=v=>String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function msg(t,bad=false){$("msg").replaceChildren();const d=document.createElement("div");d.className=bad?"error":"status";d.textContent=t;$("msg").append(d)}
 function fail(id,e){$(id).innerHTML='<div class="error">'+esc(e.message||e)+'</div>'}
@@ -57,5 +57,5 @@ $("resetForm").onsubmit=async e=>{e.preventDefault();const p=$("newPassword").va
 db.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY")showPasswordReset()});
 if(new URLSearchParams(location.hash.slice(1)).get("type")==="recovery")showPasswordReset();
 $("loginForm").onsubmit=async e=>{e.preventDefault();$("loginBtn").disabled=true;const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});$("loginBtn").disabled=false;if(error)return msg("Login failed: "+error.message,true);await verify(data.user)};
-$("logout").onclick=async()=>{await db.auth.signOut();location.reload()};db.auth.getSession().then(({data,error})=>{if(error)msg(error.message,true);else if(data.session)verify(data.session.user)});
+$("logout").onclick=async()=>{await db.auth.signOut();location.reload()};\n// Use the exact same first-party localStorage session as Admin Dashboard.\n// Re-read once after iframe startup to avoid a transient empty-session read.\nasync function restoreDashboardSession(){const first=await db.auth.getSession();if(first.error){msg(first.error.message,true);return}if(first.data.session){await verify(first.data.session.user);return}await new Promise(resolve=>setTimeout(resolve,250));const second=await db.auth.getSession();if(second.error){msg(second.error.message,true);return}if(second.data.session){await verify(second.data.session.user);return}msg("Dashboard Admin Session ਨਹੀਂ ਮਿਲਿਆ। Admin Dashboard ਵਿੱਚ login ਰਹੋ ਅਤੇ module ਮੁੜ ਖੋਲ੍ਹੋ।",true)}\nrestoreDashboardSession();
 </script></body></html>
