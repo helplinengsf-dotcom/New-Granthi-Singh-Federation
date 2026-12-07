@@ -209,6 +209,17 @@
 .ngsf-policy-sheet .policy-item{break-inside:avoid;margin:0 0 3mm;font-size:8pt;line-height:1.32}
 .ngsf-policy-sheet .policy-item b{display:block;color:#31520f;font:700 9pt Georgia,serif;margin-bottom:1mm}
 .ngsf-policy-sheet .policy-foot{text-align:center;border-top:1px solid #d6b34f;margin-top:3mm;padding-top:2mm;font-size:7pt;color:#52643c}
+
+/* Override the earlier single-page clipping rules so the attached policy can print on page 2 */
+@page{size:A4 landscape;margin:0}
+@media print{
+  html,body{width:297mm!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important}
+  body{position:static!important}
+  main.wrap{display:block!important;position:static!important;width:297mm!important;height:auto!important;min-height:0!important;max-width:none!important;margin:0!important;padding:0!important;overflow:visible!important}
+  #printArea{display:block!important;position:static!important;left:auto!important;top:auto!important;width:297mm!important;height:auto!important;min-height:0!important;max-width:none!important;margin:0!important;padding:0!important;overflow:visible!important;break-inside:auto!important;page-break-inside:auto!important;break-after:auto!important;page-break-after:auto!important}
+  #printArea .ngsf-certificate{display:block!important;position:relative!important;width:297mm!important;height:210mm!important;min-height:210mm!important;max-width:none!important;margin:0!important;padding:5mm 8mm!important;box-sizing:border-box!important;overflow:hidden!important;break-after:page!important;page-break-after:always!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  #printArea .ngsf-policy-sheet{display:block!important;position:relative!important;width:297mm!important;height:210mm!important;min-height:210mm!important;max-width:none!important;margin:0!important;padding:10mm 13mm!important;box-sizing:border-box!important;overflow:hidden!important;break-before:page!important;page-break-before:always!important;break-inside:avoid!important;page-break-inside:avoid!important;background:#fffef6!important;color:#243b16!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
 </style></head><body><div class="bar"><a href="admin-demo.html">← Admin</a> NGSF — Exam Certificate System <a href="exam-certificate-policy.html" style="float:right;color:#ffe39a">Exam Policy</a></div>
 <main class="wrap">
 <section id="login" class="panel"><h1>Admin Login</h1><p class="muted">ਇਮਤਿਹਾਨ ਸਰਟੀਫਿਕੇਟ ਜਾਰੀ ਕਰਨ ਲਈ ਅਧਿਕਾਰਤ NGSF Admin Login ਕਰੋ।</p><label for="email">Admin Email</label><input id="email" type="email" autocomplete="username"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password"><button id="loginBtn">Login</button><div id="loginMsg" aria-live="polite"></div></section>
