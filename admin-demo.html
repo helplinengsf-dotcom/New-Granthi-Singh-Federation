@@ -866,6 +866,8 @@ document.addEventListener("click",e=>{
 frame.addEventListener("load",()=>{
  try{
   const doc=frame.contentDocument;if(!doc)return;
+  // Hand the already-authenticated dashboard session to same-origin modules.
+  db.auth.getSession().then(({data,error})=>{if(error){console.warn("Admin session handoff:",error.message);return}if(data.session&&frame.contentWindow)frame.contentWindow.postMessage({type:"NGSF_ADMIN_SESSION",session:data.session},location.origin)});
   doc.addEventListener("click",e=>{
    const a=e.target.closest("a[href]");if(!a)return;
    const href=a.getAttribute("href")||"";
