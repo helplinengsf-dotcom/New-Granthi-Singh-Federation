@@ -140,14 +140,8 @@
   z-index:0;
 }
 .ngsf-certificate:after{
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  z-index:0;
-  background:
-    radial-gradient(ellipse 112% 138% at -3% -8%, transparent 0 64%, #d3ad45 64.2% 66.2%, #fff4c7 66.4% 69.2%, transparent 69.4%),
-    radial-gradient(ellipse 112% 138% at 103% 108%, transparent 0 64%, #d3ad45 64.2% 66.2%, #fff4c7 66.4% 69.2%, transparent 69.4%);
+  content:none !important;
+  display:none !important;
 }
 .ngsf-certificate > *{position:relative;z-index:1}
 .ngsf-certificate .ngsf-logo,
