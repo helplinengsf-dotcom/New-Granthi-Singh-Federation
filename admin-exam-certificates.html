@@ -121,6 +121,84 @@
     page-break-after: avoid !important;
   }
 }
+
+/* NGSF premium green-and-gold certificate theme */
+.ngsf-certificate{
+  background:#fffef6 !important;
+  color:#25420b !important;
+  border:7px double #d8b64f !important;
+  outline:2px solid #496b12 !important;
+  outline-offset:-13px;
+}
+.ngsf-certificate:before{
+  content:"";
+  position:absolute;
+  inset:3.6%;
+  border:1px solid #d8b64f;
+  background:#fffef8;
+  pointer-events:none;
+  z-index:0;
+}
+.ngsf-certificate:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background:
+    radial-gradient(ellipse 112% 138% at -3% -8%, transparent 0 64%, #d3ad45 64.2% 66.2%, #fff4c7 66.4% 69.2%, transparent 69.4%),
+    radial-gradient(ellipse 112% 138% at 103% 108%, transparent 0 64%, #d3ad45 64.2% 66.2%, #fff4c7 66.4% 69.2%, transparent 69.4%);
+}
+.ngsf-certificate > *{position:relative;z-index:1}
+.ngsf-certificate .ngsf-logo,
+.ngsf-certificate .ngsf-seal,
+.ngsf-certificate .ngsf-photo,
+.ngsf-certificate .ngsf-footer,
+.ngsf-certificate .ngsf-barcode,
+.ngsf-certificate .ngsf-qr,
+.ngsf-certificate .ngsf-qrlabel,
+.ngsf-certificate .ngsf-certno{position:absolute;z-index:2}
+.ngsf-certificate .ngsf-head,
+.ngsf-certificate .ngsf-subhead,
+.ngsf-certificate .ngsf-details,
+.ngsf-certificate .ngsf-detail,
+.ngsf-certificate .ngsf-examline,
+.ngsf-certificate .ngsf-award,
+.ngsf-certificate .ngsf-blessing,
+.ngsf-certificate .ngsf-sign{color:#29470d}
+.ngsf-certificate .ngsf-subhead{color:#42651a}
+.ngsf-certificate .ngsf-title{
+  background:#426b13 !important;
+  color:#fff0a8 !important;
+  border-top-color:#d8b64f !important;
+  border-bottom-color:#d8b64f !important;
+}
+.ngsf-certificate .ngsf-marks th{
+  background:#426b13 !important;
+  border-color:#d8b64f !important;
+}
+.ngsf-certificate .ngsf-marks td{color:#29470d;background:#fffef6}
+.ngsf-certificate .ngsf-marks .totalrow td{background:#f7edc5}
+.ngsf-certificate .ngsf-rules-note{
+  border-color:#d8b64f;
+  background:#fff8dc;
+  color:#29470d;
+}
+.ngsf-certificate .ngsf-rules-note strong{color:#426b13}
+.ngsf-certificate .ngsf-footer{
+  background:#426b13 !important;
+  border-color:#d8b64f !important;
+  color:#fff !important;
+}
+.ngsf-certificate .ngsf-footer b{color:#ffeb9b !important}
+.ngsf-certificate .ngsf-footer .footcol{border-right-color:#d8b64f}
+.ngsf-certificate .ngsf-detail{border-bottom-color:#a8b77d}
+.ngsf-certificate .ngsf-sign .signline{border-top-color:#55742a}
+@media print{
+  .ngsf-certificate{background:#fffef6 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ngsf-certificate:before,.ngsf-certificate:after{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
 </style></head><body><div class="bar"><a href="admin-demo.html">← Admin</a> NGSF — Exam Certificate System</div>
 <main class="wrap">
 <section id="login" class="panel"><h1>Admin Login</h1><p class="muted">ਇਮਤਿਹਾਨ ਸਰਟੀਫਿਕੇਟ ਜਾਰੀ ਕਰਨ ਲਈ ਅਧਿਕਾਰਤ NGSF Admin Login ਕਰੋ।</p><label for="email">Admin Email</label><input id="email" type="email" autocomplete="username"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password"><button id="loginBtn">Login</button><div id="loginMsg" aria-live="polite"></div></section>
