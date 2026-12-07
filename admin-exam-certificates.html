@@ -266,8 +266,9 @@ try{
  const insertPayload={...payload,course_name:null,status:"Issued",issued_by:currentUser.id};
  const {data,error}=await db.from("ngsf_exam_certificates").insert(insertPayload).select("id,certificate_number").maybeSingle();
  if(error){message("formMsg","Save ਨਹੀਂ ਹੋਇਆ ("+(error.code||"DB")+"): "+error.message,true);return}
- message("formMsg","Certificate ਸਫਲਤਾਪੂਰਵਕ Save ਹੋ ਗਿਆ। Certificate No.: "+(data?.certificate_number||"ਜਾਰੀ ਹੋ ਗਿਆ")+". View / PDF ਖੋਲ੍ਹੋ।");
- resetCertificateForm();await loadCerts();
+ const savedCertificateNo=data?.certificate_number||"";
+ message("formMsg","Certificate ਸਫਲਤਾਪੂਰਵਕ Save ਹੋ ਗਿਆ। Certificate No.: "+(savedCertificateNo||"ਜਾਰੀ ਹੋ ਗਿਆ")+". ਇਹ ਨੰਬਰ Certificate No. field ਵਿੱਚ ਵੀ ਦਿਖੇਗਾ। View / PDF ਨਾਲ certificate ਖੋਲ੍ਹੋ।");
+ resetCertificateForm();$("certno").value=savedCertificateNo;await loadCerts();
 }catch(err){message("formMsg","Save ਦੌਰਾਨ ਸਮੱਸਿਆ: "+(err?.message||String(err))+". Internet ਚੈੱਕ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",true)}
 finally{btn.disabled=false;btn.textContent="Save & Generate Certificate"}
 });
