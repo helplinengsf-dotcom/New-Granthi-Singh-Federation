@@ -274,6 +274,7 @@ function googleTranslateElementInit(){
 <article class="feed-card"><div class="feed-brand"><img src="assets/ngsf-logo.jpg" alt=""> NEW GRANTHI SINGH FEDERATION</div><p>Welcome to the official NGSF activity and updates area. Federation announcements, programme reports and verified activity posts can be viewed through the News and Activities sections.</p><div class="feed-actions"><a href="news.html">Read News & Updates →</a><a href="activities.html">View Activities →</a></div></article>
 <article class="feed-card"><div class="feed-brand"><img src="assets/ngsf-logo.jpg" alt=""> MEMBER & COMMUNITY SERVICES</div><p>Interested in joining or participating in community initiatives? Visit the membership page for registration information, or contact the federation for assistance.</p><div class="feed-actions"><a href="membership.html">Membership →</a><a href="contact.html">Contact NGSF →</a></div></article>
 <div class="feed-note">For current posts and programme dates, please use the official News and Events pages. This homepage panel does not display unverified or sample activity records.</div>
+<div id="ngsf-home-videos" class="feed-note" style="margin-top:12px">Latest approved videos loading…</div>
 </div></section>
 <aside class="panel members-panel"><div class="panel-head">New Members</div><div class="panel-body"><div class="member-mini"><span class="avatar">N</span><span><strong>Membership Open</strong><small>Apply to join NGSF</small></span></div><div class="member-mini"><span class="avatar">🤝</span><span><strong>Volunteer With Us</strong><small>Community participation</small></span></div><div class="member-mini"><span class="avatar">📋</span><span><strong>Member Services</strong><small>Application assistance</small></span></div><a class="btn" href="membership.html" style="width:100%;margin-top:10px">Join NGSF</a></div></aside>
 </section>
@@ -392,6 +393,25 @@ function googleTranslateElementInit(){
   set('hukam-english','The daily reading is temporarily unavailable. Please visit the official SGPC website.');
   set('hukam-status','Live update unavailable · '+error.message);
  }
+})();
+</script>
+<script>
+(async function(){
+ const box=document.getElementById("ngsf-home-videos");if(!box)return;
+ try{
+  const db=window.supabase.createClient("https://oqelvpojoaylmwdbmwcn.supabase.co","sb_publishable_rgbSAlgeSBnVaBtYWlQOdA_ltIW3Hka");
+  const {data,error}=await db.from("ngsf_media").select("id,title,media_type,external_url,storage_path,created_at").eq("media_type","video").eq("is_public",true).in("status",["approved","active"]).order("created_at",{ascending:false}).limit(4);
+  if(error)throw error;
+  if(!data||!data.length){box.textContent="No approved videos have been published yet.";return}
+  box.className="feed-card";box.innerHTML="<strong>Latest NGSF Videos</strong>";
+  data.forEach(v=>{
+   const url=v.external_url||"";let media="";
+   try{const x=new URL(url);let id=x.hostname==="youtu.be"?x.pathname.slice(1):x.searchParams.get("v");if(!id&&x.pathname.startsWith("/embed/"))id=x.pathname.split("/")[2];if(id&&["youtube.com","www.youtube.com","m.youtube.com","youtu.be"].includes(x.hostname))media='<iframe title="NGSF video" loading="lazy" style="width:100%;aspect-ratio:16/9;border:0;border-radius:8px" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen></iframe>'}catch(e){}
+   if(!media&&url&&/^https:\/\//i.test(url))media='<video controls playsinline preload="metadata" style="width:100%;max-height:260px;border-radius:8px;background:#071a33" src="'+url.replace(/["<>]/g,"")+'"></video>';
+   if(!media)return;const item=document.createElement("div");item.style.marginTop="12px";const name=document.createElement("p");name.textContent=v.title;name.style.fontWeight="800";item.innerHTML=media;item.append(name);box.append(item);
+  });
+  if(box.children.length===1)box.textContent="No playable approved videos are available.";
+ }catch(e){box.textContent="Latest videos are temporarily unavailable."}
 })();
 </script>
 <script src="assets/ngsf-ai-chat.js?v=4" defer></script>
