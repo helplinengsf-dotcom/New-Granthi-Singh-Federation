@@ -500,7 +500,7 @@
       <div class="container">
         <div class="section-heading">
           <h2>Send an Enquiry</h2>
-          <p>Fill in the form to prepare a message to our official email address.</p>
+          <p>Fill in the form and send your enquiry directly to our official email address.</p>
         </div>
 
         <div class="form-card">
@@ -556,16 +556,13 @@
               placeholder="Write your message here..."
               required></textarea>
 
-            <button class="btn" type="submit">Prepare Email Message</button>
+            <button class="btn" type="submit">Send Enquiry</button>
           </form>
 
           <p id="formStatus" role="status" aria-live="polite"></p>
 
           <div class="notice">
-            <strong>Note:</strong> This static website form opens your device's
-            email application with a prepared message. It does not directly
-            store or send form submissions. If no email application is set up,
-            please email us directly at helpline.ngsf@gmail.com.
+            <strong>Note:</strong> Your enquiry is sent through NGSF’s secure email service. Please do not include passwords, OTPs or sensitive personal information.
           </div>
         </div>
       </div>
@@ -642,34 +639,44 @@
     document.getElementById("year").textContent =
       new Date().getFullYear();
 
-    document.getElementById("contactForm").addEventListener("submit", function (event) {
+    document.getElementById("contactForm").addEventListener("submit", async function (event) {
       event.preventDefault();
 
-      const name = document.getElementById("name").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const subject = document.getElementById("subject").value;
-      const message = document.getElementById("message").value.trim();
+      const form = event.currentTarget;
+      const submitButton = form.querySelector('button[type="submit"]');
+      const status = document.getElementById("formStatus");
+      const payload = {
+        name: document.getElementById("name").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        subject: document.getElementById("subject").value,
+        message: document.getElementById("message").value.trim()
+      };
 
-      const emailSubject = encodeURIComponent(
-        "Website Enquiry: " + subject
-      );
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending...";
+      status.textContent = "Your enquiry is being sent securely.";
 
-      const emailBody = encodeURIComponent(
-        "New Contact Enquiry\n\n" +
-        "Name: " + name + "\n" +
-        "Phone: " + (phone || "Not provided") + "\n" +
-        "Email: " + email + "\n" +
-        "Enquiry Type: " + subject + "\n\n" +
-        "Message:\n" + message
-      );
+      try {
+        const response = await fetch("https://ngsf-email-api.helpline-ngsf.workers.dev/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
 
-      document.getElementById("formStatus").textContent =
-        "Your email application should open. Please review the message and press Send.";
+        if (!response.ok || !result.ok) {
+          throw new Error(result.error || "Unable to send your enquiry.");
+        }
 
-      window.location.href =
-        "mailto:helpline.ngsf@gmail.com?subject=" +
-        emailSubject + "&body=" + emailBody;
+        status.textContent = "Thank you. Your enquiry has been sent successfully to NGSF.";
+        form.reset();
+      } catch (error) {
+        status.textContent = "We could not send your enquiry right now. Please email helpline.ngsf@gmail.com directly.";
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Send Enquiry";
+      }
     });
   </script>
 
