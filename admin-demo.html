@@ -870,7 +870,8 @@ document.addEventListener("click",e=>{
  if(!isModulePage(href))return;
  e.preventDefault();openModule(href,a.innerText.trim()||null);
 },true);
-window.addEventListener("message",async event=>{if(event.origin!==location.origin||event.source!==frame.contentWindow)return;const d=event.data;if(!d||d.type!=="NGSF_REQUEST_ADMIN_SESSION")return;try{const {data,error}=await db.auth.getSession();if(error)throw error;if(data.session)frame.contentWindow.postMessage({type:"NGSF_ADMIN_SESSION",session:data.session},location.origin)}catch(err){console.warn("Admin session handoff:",err)}});
+const NGSF_ALLOWED_ORIGINS=["https://newgranthisinghfederation.in","https://www.newgranthisinghfederation.in"];
+window.addEventListener("message",async event=>{if(!NGSF_ALLOWED_ORIGINS.includes(event.origin)||event.source!==frame.contentWindow)return;const d=event.data;if(!d||d.type!=="NGSF_REQUEST_ADMIN_SESSION")return;try{const {data,error}=await db.auth.getSession();if(error)throw error;if(data.session)frame.contentWindow.postMessage({type:"NGSF_ADMIN_SESSION",session:data.session},event.origin)}catch(err){console.warn("Admin session handoff:",err)}});
 frame.addEventListener("load",()=>{
  try{
   const doc=frame.contentDocument;if(!doc)return;
