@@ -122,8 +122,11 @@ window.addEventListener("message",async event=>{if(event.origin!==location.origi
 // Use the exact same first-party localStorage session as Admin Dashboard.
 // Re-read once after iframe startup to avoid a transient empty-session read.
 async function restoreDashboardSession(){
+ // Ask the parent dashboard for the live session; response is origin- and source-checked.
+ if(window.parent!==window){try{window.parent.postMessage({type:"NGSF_REQUEST_ADMIN_SESSION"},location.origin)}catch(e){}}
  // Prefer the authenticated parent Dashboard session; same-origin only.
  for(let attempt=0;attempt<8;attempt++){
+  if(window.parent!==window){try{window.parent.postMessage({type:"NGSF_REQUEST_ADMIN_SESSION"},location.origin)}catch(e){}}
   try{if(window.parent!==window&&window.parent.location.origin===location.origin&&typeof window.parent.NGSF_GET_ADMIN_SESSION==="function"){const session=await window.parent.NGSF_GET_ADMIN_SESSION();if(session){const {data,error}=await db.auth.setSession({access_token:session.access_token,refresh_token:session.refresh_token});if(error){msg("Dashboard session restore failed: "+error.message,true);return}if(data.session){await verify(data.session.user);return}}}}catch(e){console.warn("Parent Admin session not ready:",e)}
   const local=await db.auth.getSession();if(local.error){msg(local.error.message,true);return}if(local.data.session){await verify(local.data.session.user);return}
   await new Promise(resolve=>setTimeout(resolve,300));
