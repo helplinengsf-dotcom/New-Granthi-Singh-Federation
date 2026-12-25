@@ -118,12 +118,13 @@ $("loginForm").onsubmit=async e=>{e.preventDefault();$("loginBtn").disabled=true
 $("logout").onclick=async()=>{await db.auth.signOut();location.reload()};
 // Accept the authenticated session from the same-origin Admin Dashboard parent frame.
 // verify() still checks ngsf_admins for this exact user ID.
-window.addEventListener("message",async event=>{if(event.origin!==location.origin||event.source!==window.parent)return;const payload=event.data;if(!payload||payload.type!=="NGSF_ADMIN_SESSION"||!payload.session)return;const {data,error}=await db.auth.setSession({access_token:payload.session.access_token,refresh_token:payload.session.refresh_token});if(error){msg("Dashboard session restore failed: "+error.message,true);return}if(data.session)await verify(data.session.user)});
+const NGSF_ALLOWED_DASHBOARD_ORIGINS=["https://newgranthisinghfederation.in","https://www.newgranthisinghfederation.in"];
+window.addEventListener("message",async event=>{if(!NGSF_ALLOWED_DASHBOARD_ORIGINS.includes(event.origin)||event.source!==window.parent)return;const payload=event.data;if(!payload||payload.type!=="NGSF_ADMIN_SESSION"||!payload.session)return;const {data,error}=await db.auth.setSession({access_token:payload.session.access_token,refresh_token:payload.session.refresh_token});if(error){msg("Dashboard session restore failed: "+error.message,true);return}if(data.session)await verify(data.session.user)});
 // Use the exact same first-party localStorage session as Admin Dashboard.
 // Re-read once after iframe startup to avoid a transient empty-session read.
 async function restoreDashboardSession(){
  // Ask the parent dashboard for the live session; response is origin- and source-checked.
- if(window.parent!==window){try{window.parent.postMessage({type:"NGSF_REQUEST_ADMIN_SESSION"},location.origin)}catch(e){}}
+ if(window.parent!==window){try{window.parent.postMessage({type:"NGSF_REQUEST_ADMIN_SESSION"},"*")}catch(e){}}
  // Prefer the authenticated parent Dashboard session; same-origin only.
  for(let attempt=0;attempt<8;attempt++){
   if(window.parent!==window){try{window.parent.postMessage({type:"NGSF_REQUEST_ADMIN_SESSION"},location.origin)}catch(e){}}
