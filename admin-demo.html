@@ -662,9 +662,19 @@ async function updateStatus(app, select, button) {
     return;
   }
 
-  showMessage(
-    "Application status updated: " + data.status
-  );
+  if (String(data.status).toLowerCase() === "approved") {
+    showMessage("Application Approved. Digital ID Card PDF ਈਮੇਲ ਹੋ ਰਹੀ ਹੈ…");
+    const { data: mailData, error: mailError } = await db.functions.invoke("ngsf-document-email", {
+      body: { document_type: "member_id_card", record_id: app.id }
+    });
+    if (mailError || mailData?.error) {
+      showMessage("Member Approved, ਪਰ ID Card email ਨਹੀਂ ਭੇਜੀ ਗਈ। Admin Dashboard → Email ID Cards & Appointment Letters ਤੋਂ ਮੁੜ ਭੇਜੋ। " + (mailError?.message || mailData?.error || ""), true);
+    } else {
+      showMessage("Member Approved. QR ਵਾਲਾ Digital ID Card PDF " + (mailData.recipient || app.email || "member email") + " ਉੱਤੇ ਭੇਜ ਦਿੱਤਾ ਗਿਆ ਹੈ.");
+    }
+  } else {
+    showMessage("Application status updated: " + data.status);
+  }
 
   await loadApplications();
 }
